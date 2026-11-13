@@ -20,8 +20,12 @@ const ALWAYS_ON = ['today', 'settings', 'more', 'search'];
 /** Is this screen turned on for the signed-in person? (Settings → Your trackers) */
 export function isOn(id) {
   if (ALWAYS_ON.includes(id)) return true;
-  const enabled = store.get(UI_ID)?.enabled;
-  return !Array.isArray(enabled) || enabled.includes(id);
+  const ui = store.get(UI_ID);
+  const enabled = ui?.enabled;
+  if (!Array.isArray(enabled) || enabled.includes(id)) return true;
+  // Trackers added after you picked yours start out on (e.g. Health).
+  const known = ui.known || modules.map(m => m.id).filter(m => m !== 'health');
+  return !known.includes(id);
 }
 
 function trackersCard() {
@@ -34,7 +38,7 @@ function trackersCard() {
         type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': String(on),
         onclick: () => {
           const enabled = choices.map(c => c.id).filter(id => (id === m.id ? !on : isOn(id)));
-          store.save('settings', { enabled }, UI_ID);
+          store.save('settings', { enabled, known: choices.map(c => c.id) }, UI_ID);
         },
       }, m.title);
     })));

@@ -15,9 +15,10 @@ import * as school from './school.js';
 import * as workouts from './workouts.js';
 import * as search from './search.js';
 import * as notes from './notes.js';
+import * as health from './health.js';
 import * as settings from './settings.js';
 import * as more from './more.js';
 
 // Tasks is part of Calendar now (Calendar → To-do); its module still provides the task functions.
-export const modules = [today, search, calendar, school, food, money, chores, habits, workouts, notes, settings, more];
+export const modules = [today, search, calendar, school, food, money, chores, habits, workouts, health, notes, settings, more];
 export const byId = Object.fromEntries(modules.map(m => [m.id, m]));

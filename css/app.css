@@ -927,3 +927,119 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .found-row { background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 10px; padding-left: 8px; padding-right: 8px; }
 .cancel-row .row-main { color: var(--hc-red); font-weight: 600; }
 .flags .mini-link { margin-left: 6px; }
+
+/* ---------- health ----------
+   One idea carries the look: the five-step feeling scale (brick → ochre → stone → sage → teal),
+   reused as the Trends ribbon. Everything else stays quiet. */
+:root { --f1: #a5523f; --f2: #c08a3e; --f3: #a29f94; --f4: #5f9a86; --f5: #2d6a58; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --f1: #e08470; --f2: #e0b062; --f3: #8f8c83; --f4: #7fbfa8; --f5: #a6dfc8; } }
+:root[data-theme="dark"] { --f1: #e08470; --f2: #e0b062; --f3: #8f8c83; --f4: #7fbfa8; --f5: #a6dfc8; }
+.f1 { --f: var(--f1); } .f2 { --f: var(--f2); } .f3 { --f: var(--f3); } .f4 { --f: var(--f4); } .f5 { --f: var(--f5); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* PIN */
+.pin-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 330px; margin: 6vh auto 0; outline: none; }
+.pin-mark { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+.pin-head { font-size: 22px; font-weight: 650; letter-spacing: -.01em; margin: 0; }
+.pin-sub { color: var(--muted); font-size: 15px; line-height: 1.45; margin: 6px 0 0; max-width: 30ch; }
+.pin-dots { display: flex; gap: 18px; margin: 26px 0 6px; }
+.pin-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); transition: background .12s, border-color .12s; }
+.pin-dots i.on { background: var(--ink); border-color: var(--ink); }
+.pin-msg { min-height: 1.4em; font-size: 14px; color: var(--red); margin: 6px 0 10px; }
+.pin-keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 14px 22px; }
+.pin-key { width: 76px; height: 76px; border-radius: 50%; border: 0; background: var(--field); color: var(--ink); font: inherit; font-size: 28px; font-weight: 450; font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; }
+.pin-key:active { background: var(--line); }
+.pin-key.del { background: transparent; color: var(--muted); }
+.pin-key:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pin-alt { margin-top: 22px; }
+.shake { animation: pin-shake .38s; }
+@keyframes pin-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+
+/* Today: the feeling scale */
+.health-day { margin-bottom: 4px; }
+.icon-btn.ghosted { visibility: hidden; }
+.feel-card { padding-top: 20px; }
+.feel-q { font-size: 21px; font-weight: 650; letter-spacing: -.01em; margin: 0 0 18px; }
+.feel-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: end; }
+.feel-step { display: flex; flex-direction: column; align-items: stretch; gap: 8px; border: 0; background: none; padding: 0; font: inherit; color: var(--muted); cursor: pointer; }
+.feel-bar { display: block; border-radius: 8px; background: color-mix(in srgb, var(--f) 26%, var(--card)); transition: background .15s, opacity .15s; }
+.feel-word { font-size: 14px; font-weight: 550; text-align: center; }
+.feel-step:hover .feel-bar { background: color-mix(in srgb, var(--f) 55%, var(--card)); }
+.feel-step.on .feel-bar { background: var(--f); }
+.feel-step.on .feel-word { color: var(--ink); font-weight: 700; }
+.feel-step.dim { opacity: .55; }
+.feel-step:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.feel-card .field-label { margin: 20px 0 8px; display: block; }
+.sym-chips .chip { font-size: 14px; }
+.sym-add { margin-top: 8px; max-width: 260px; }
+.feel-extra { display: grid; grid-template-columns: 120px 1fr; gap: 10px; margin-top: 4px; }
+.feel-extra label { display: flex; flex-direction: column; min-width: 0; }
+.feel-extra .field-label { margin: 12px 0 6px; }
+.feel-card > .mini-link { margin-top: 14px; display: inline-block; }
+.sick-band { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; margin: 4px 0 12px; border-radius: 12px; background: color-mix(in srgb, var(--f1) 10%, var(--card)); border-left: 4px solid var(--f1); }
+
+/* Today: medications */
+.dose-group { padding: 6px 0 4px; }
+.dose-group + .dose-group { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; }
+.dose-when { display: flex; gap: 8px; align-items: baseline; font-size: 13px; margin-bottom: 2px; }
+.dose { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.dose.prn { cursor: default; justify-content: space-between; }
+.dose-ring { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); flex-shrink: 0; position: relative; transition: background .15s, border-color .15s; }
+.dose.on .dose-ring { background: var(--accent); border-color: var(--accent); }
+.dose.on .dose-ring::after { content: ''; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px; border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.dose-text { flex: 1; min-width: 0; }
+.dose-name { font-weight: 600; }
+.dose.on .dose-name { color: var(--muted); }
+.dose-state { font-size: 13px; color: var(--accent); font-weight: 600; }
+.when { font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.when.urgent { color: var(--red); font-weight: 600; }
+
+/* Trends */
+.trend-line { margin: 0 0 12px; font-size: 16px; line-height: 1.45; }
+.ribbon { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.ribbon .rb { fill: var(--f); }
+.ribbon .rb.none { fill: var(--line); }
+.ribbon .rb.sel { stroke: var(--ink); stroke-width: 1.5; }
+.ribbon .rb-sick { fill: var(--f1); opacity: .55; }
+.ribbon .rb-lbl { font-size: 10px; fill: var(--muted); }
+.ribbon-key { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.ribbon-key span { display: inline-flex; align-items: center; gap: 5px; }
+.ribbon-key i { width: 10px; height: 10px; border-radius: 3px; background: var(--f); }
+.ribbon-key i.sickkey { height: 4px; background: var(--f1); opacity: .55; }
+.hbars { display: flex; flex-direction: column; gap: 9px; }
+.hbar { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+.hbar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar-track { height: 8px; border-radius: 99px; background: var(--field); overflow: hidden; }
+.hbar-track > span { display: block; height: 100%; border-radius: 99px; background: var(--f2); }
+.hbar-track.adh > span { background: var(--f4); }
+.hbar-n { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; min-width: 48px; text-align: right; }
+.card > .hbar + .hbar { margin-top: 9px; }
+.sick-row, .measure-row { width: 100%; text-align: left; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.spark { width: 64px; height: 22px; flex-shrink: 0; }
+.spark polyline { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.measure-val { font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: 10px; }
+
+/* My info: Medical ID */
+.med-id { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; margin-bottom: 14px; position: relative; overflow: hidden; }
+.med-id::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--f5), var(--f4)); }
+.med-id-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.med-id-kind { margin: 4px 0 2px; font-size: 13px; font-weight: 600; color: var(--f5); letter-spacing: .01em; }
+.med-id-name { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.015em; }
+.med-id-grid { display: grid; grid-template-columns: 9.5em 1fr; gap: 9px 14px; margin: 16px 0 0; font-size: 15px; }
+.med-id-grid dt { color: var(--muted); }
+.med-id-grid dd { margin: 0; overflow-wrap: anywhere; }
+.med-id-grid dd.alert { color: var(--red); font-weight: 600; }
+@media (max-width: 400px) { .med-id-grid { grid-template-columns: 1fr; gap: 2px; } .med-id-grid dd { margin-bottom: 8px; } }
+.status { font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; background: var(--field); color: var(--muted); }
+.status.s-active { background: var(--accent-soft); color: var(--accent); }
+.status.sev-moderate { background: color-mix(in srgb, var(--f2) 18%, var(--card)); color: var(--ink); }
+.status.sev-severe { background: var(--red-soft); color: var(--red); }
+.health-privacy p { margin: 0 0 10px; line-height: 1.45; }
+.health-foot { text-align: center; margin-top: 18px; }
+/* health refinements */
+.card button.row { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 0; }
+.card button.row:not(:last-child) { border-bottom: 1px solid var(--line); }
+.feel-bar { background: color-mix(in srgb, var(--f) 40%, var(--card)); }
+.pin-key { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.pin-key.del { box-shadow: none; }

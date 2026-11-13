@@ -225,6 +225,17 @@ The Food tab has three sections:
 - **Recipes:** one searchable list with filter chips (All / Mine / Can make now / Snacks). Search also offers an online search, 🔗 imports a recipe from a link, and + adds your own.
 - **Shopping:** the grocery list (shareable), with what you have at home (pantry) underneath. "Put away" moves bought items into the pantry.
 
+## Health tab (locked with a 4-digit PIN)
+
+- **PIN:** you choose a PIN the first time you open the tab; easy ones like 1234 aren't allowed. It's stored only as a salted PBKDF2 hash and synced, so the same PIN works on all your devices.
+  - Health locks whenever you leave the tab or the app.
+  - After 5 wrong tries you have to wait 30 seconds, then longer.
+  - "Forgot PIN?" asks for your account password, then lets you set a new PIN without losing anything.
+- **Today:** a five-step "how are you feeling" scale (Rough → Great), symptoms, temperature and a note. Below that are today's medications to check off by time of day (with "as needed" doses), any sick spell in progress with a day count, and refills, appointments and vaccines coming up.
+- **Trends:** a 30- or 90-day ribbon of how you felt (sick days underlined), your most common symptoms, how often you took each medication, sick history, and measurements with small charts (weight, blood pressure, heart rate, temperature, blood sugar, sleep).
+- **My info:** a Medical ID card (name, birthday, blood type, allergies, conditions, medications, emergency contact, insurance), plus conditions, medications, allergies, appointments, vaccines and your care team (with Call buttons).
+- **Privacy:** nothing from Health appears in Search, on Today, or by name in notifications. The daily reminder only says things like "2 medication doses to take" or "Appointment at 2:30 PM".
+
 ## Money tab: Safe to spend
 
 Everything is built around one number:

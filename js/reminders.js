@@ -12,6 +12,8 @@ import { eventsOn } from './modules/calendar.js';
 import { nextDue, nextRenewal } from './modules/money.js';
 import { myChores as chores, dueDate } from './modules/chores.js';
 import { habits, scheduled, met, isQuit, weekDone } from './modules/habits.js';
+import { healthReminderLines } from './modules/health.js';
+import { isOn } from './modules/settings.js';
 
 const CFG_ID = 'settings:reminders';
 const DAYS_AHEAD = 10;
@@ -100,6 +102,7 @@ function thingsOn(d, isToday) {
     if (s.cancelBy && s.cancelBy >= d && daysBetween(d, s.cancelBy) <= 2) parts.push(`Cancel ${s.name} by ${s.cancelBy === d ? 'today' : relDay(s.cancelBy)}`);
     else if (s.canceling && r && r >= d && daysBetween(d, r) <= 2) parts.push(`Cancel ${s.name} before it renews ${r === d ? 'today' : relDay(r)}`);
   }
+  if (isOn('health')) parts.push(...healthReminderLines(d));
   const ch = chores().filter(c => (isToday ? dueDate(c) <= d : dueDate(c) === d) && c.lastDone !== d);
   if (ch.length) parts.push(ch.length === 1 ? `Clean: ${ch[0].name}` : `${plural(ch.length, 'chore')} to do`);
   return parts;
