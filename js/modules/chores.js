@@ -369,7 +369,7 @@ function roomsThisWeek(list = chores()) {
   const { start, end } = weekOf();
   return new Set(list.filter(c => c.room && myDates(c).some(d => d >= start && d <= end)).map(c => c.room)).size;
 }
-const BADGES = [
+export const BADGES = [
   { id: 'first', emoji: '🧽', name: 'First scrub', how: 'Finish your first chore', test: () => totalDone() >= 1, progress: () => `${Math.min(1, totalDone())}/1` },
   { id: 'streak7', emoji: '🔥', name: 'On a roll', how: 'Clean 7 days in a row', test: () => bestStreak() >= 7, progress: () => `${Math.min(7, bestStreak())}/7 days` },
   { id: 'streak30', emoji: '🌟', name: 'Unstoppable', how: 'Clean 30 days in a row', test: () => bestStreak() >= 30, progress: () => `${Math.min(30, bestStreak())}/30 days` },

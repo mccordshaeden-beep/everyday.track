@@ -230,7 +230,7 @@ function recordPerfectDay() {
   setTimeout(() => { celebrate(); toast(fun() ? '🌟 Perfect day: every habit done!' : 'Every habit done today.'); }, 600);
 }
 const anyBest = (min, filter = () => true) => habits().filter(filter).some(hb => unitOf(hb) === 'day' && bestStreak(hb) >= min);
-const BADGES = [
+export const BADGES = [
   { id: 'first', emoji: '🌱', name: 'First step', how: 'Log any habit', test: () => store.list(LOGS).some(l => Number(l.count) > 0) },
   { id: 's7', emoji: '🔥', name: 'Week strong', how: 'Get a 7-day streak', test: () => anyBest(7, hb => !isQuit(hb)) },
   { id: 's30', emoji: '🌟', name: 'Month strong', how: 'Get a 30-day streak', test: () => anyBest(30, hb => !isQuit(hb)) },

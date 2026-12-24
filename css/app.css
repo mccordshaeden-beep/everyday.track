@@ -1043,3 +1043,47 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .feel-bar { background: color-mix(in srgb, var(--f) 40%, var(--card)); }
 .pin-key { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
 .pin-key.del { box-shadow: none; }
+
+/* ---------- skills: real-life skill tree ---------- */
+.skill-hero { display: flex; align-items: center; gap: 16px; }
+.skill-hero h2 { font-size: 18px; }
+.skill-hero .hint { margin-top: 4px; }
+.skill-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 8px; }
+.skill-legend .sk-lg { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-left: 6px; }
+.skill-legend .sk-lg:first-child { margin-left: 0; }
+.sk-lg.st-mastered { background: var(--accent); } .sk-lg.st-ready { background: var(--card); border: 2px solid var(--accent); }
+.sk-lg.st-rusty { background: var(--amber); } .sk-lg.st-locked { background: var(--field); border: 1px dashed var(--muted); }
+.skill-tree { position: relative; display: flex; flex-direction: column; gap: 34px; padding: 6px 0 4px; }
+.skill-lines { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.skill-lines path { fill: none; stroke: var(--line); stroke-width: 2; }
+.skill-lines path.lit { stroke: color-mix(in srgb, var(--accent) 70%, transparent); }
+.skill-tier { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; }
+.skill-node {
+  position: relative; flex: 0 1 calc((100% - 20px) / 3); max-width: 128px; min-height: 84px; padding: 10px 8px 8px; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; text-align: center;
+  background: var(--card); border: 2px solid var(--line);
+}
+.skill-name { font-size: 13px; font-weight: 650; line-height: 1.2; }
+.skill-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+.skill-mini { width: 100%; height: 4px; border-radius: 4px; background: var(--field); overflow: hidden; }
+.skill-mini span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.skill-node.st-ready { border-color: var(--accent); }
+.skill-node.st-mastered { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.skill-node.st-mastered .skill-sub { color: var(--accent-ink); opacity: .85; }
+.skill-node.st-rusty { background: color-mix(in srgb, var(--amber) 16%, var(--card)); border-color: var(--amber); border-style: dashed; }
+.skill-node.st-rusty .skill-sub { color: var(--amber); }
+.skill-node.st-locked { background: var(--field); border-style: dashed; color: var(--muted); }
+.skill-status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--field); color: var(--muted); margin-bottom: 10px; }
+.skill-status.st-mastered { background: var(--accent-soft); color: var(--accent); }
+.skill-status.st-ready { background: var(--accent-soft); color: var(--accent); }
+.skill-status.st-rusty { background: color-mix(in srgb, var(--amber) 18%, var(--card)); color: var(--amber); }
+.skill-proof { font-size: 15px; margin-bottom: 8px; }
+.skill-steps { margin-top: 12px; }
+.skill-counter { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px; border-radius: 14px; background: var(--field); }
+.skill-counter .btn { min-width: 48px; font-size: 20px; }
+.skill-counter b { font-size: 24px; font-variant-numeric: tabular-nums; }
+.skill-counter span { color: var(--muted); font-size: 14px; }
+.skill-refresh { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--amber); color: var(--ink); font-size: 14px; }
+.skill-proofnote { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--field); border-radius: 0 10px 10px 0; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+.skill-rusty-text { color: var(--amber); }
+.badge-emoji.skill-gem { color: var(--accent); font-size: 22px; }

@@ -55,6 +55,7 @@ const ICONS = {
   pill: '<rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   back: '<path d="M10 7l-5 5 5 5M5 12h14"/>',
+  skills: '<circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M11 7l-4 9.4M13 7l4 9.4M8.2 18.5h7.6"/>',
 };
 
 export function icon(name, size = 22) {
