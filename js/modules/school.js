@@ -91,7 +91,7 @@ function assignmentRow(a, showClass = true) {
       h('div', { class: 'row-meta' },
         showClass && c ? h('span', { class: `tag cls-${c.color || 'blue'}` }, classLabel(c)) : null,
         h('span', { class: 'tag' }, a.kind || 'Homework'),
-        a.due ? h('span', { class: overdue ? 'tag red' : 'tag' }, relDay(a.due) + (a.dueTime && a.dueTime !== '23:59' ? ' ' + fmtTime(a.dueTime) : '')) : null)),
+        a.due ? h('span', { class: overdue ? 'tag red' : 'tag' }, (overdue ? 'Overdue · ' : '') + relDay(a.due) + (a.dueTime && a.dueTime !== '23:59' ? ' ' + fmtTime(a.dueTime) : '')) : null)),
     graded ? h('div', { class: 'amt' }, `${Math.round((a.score / a.outOf) * 100)}%`, h('div', { class: 'amt-sub' }, `${a.score}/${a.outOf}`)) : null);
 }
 

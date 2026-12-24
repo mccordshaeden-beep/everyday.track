@@ -79,7 +79,7 @@ export function render(root, { navigate }) {
       if (!isOn('school') || !soon.length) return null;
       return card('School: next 7 days', { link: () => navigate('school') },
         soon.slice(0, 6).map(a => h('div', { class: 'row compact', onclick: () => editAssignment(a) },
-          h('div', { class: 'row-main' }, a.title, h('span', { class: 'muted' }, ` · ${a.list || ''}`)),
+          h('div', { class: 'row-main' }, a.title, (() => { const c = store.get(a.classId); const lbl = c?.code || c?.name || a.list; return lbl ? h('span', { class: 'muted' }, ` · ${lbl}`) : null; })()),
           h('span', { class: 'tag' }, relDay(a.due)))));
     },
     cleaning: () => {

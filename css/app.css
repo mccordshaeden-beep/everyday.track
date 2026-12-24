@@ -51,7 +51,7 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
-  min-height: 100vh; min-height: 100dvh;
+  min-height: 100vh; min-height: 100svh;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -59,7 +59,7 @@ h1, h2, h3, p { margin: 0; }
 [hidden] { display: none !important; }
 
 /* ---------- shell ---------- */
-#app { display: flex; min-height: 100dvh; }
+#app { display: flex; min-height: 100vh; min-height: 100svh; }
 main {
   flex: 1; min-width: 0;
   padding: calc(env(safe-area-inset-top) + 14px) 16px calc(96px + env(safe-area-inset-bottom));
@@ -87,7 +87,7 @@ main {
   .tabbar { display: none; }
   .sidebar {
     display: flex; flex-direction: column; gap: 2px; flex-shrink: 0;
-    position: sticky; top: 0; height: 100dvh; width: 232px; padding: 26px 14px;
+    position: sticky; top: 0; height: 100vh; height: 100svh; width: 232px; padding: 26px 14px;
     border-right: 1px solid var(--line); background: var(--card);
   }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; padding: 0 10px 20px; }
@@ -213,7 +213,7 @@ input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: n
 .seg { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--muted) 14%, transparent); overflow-x: auto; scrollbar-width: none; }
 .seg::-webkit-scrollbar { display: none; }
 .seg button { flex: 1; border: 0; background: transparent; padding: 8px 10px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(28, 29, 26, .08); }
 @media (min-width: 820px) { .seg { align-self: flex-start; } .seg button { flex: 0 0 auto; padding: 8px 18px; } }
 
 .daynav { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -231,7 +231,7 @@ input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: n
 
 .bar { height: 8px; border-radius: 99px; background: var(--field); overflow: hidden; margin-top: 8px; }
 .bar.thin { height: 5px; margin-top: 6px; }
-.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .25s; }
+.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .bar.over > span { background: var(--red); }
 
 /* ---------- today / money ---------- */
@@ -474,7 +474,7 @@ details.bank-hints .field { margin-top: 10px; }
 .room-lime { --rm: var(--rm-lime); --rmi: var(--rm-lime-i); } .room-gray { --rm: var(--rm-gray); --rmi: var(--rm-gray-i); }
 
 .clean-hero { display: flex; align-items: center; gap: 18px;
-  background: linear-gradient(135deg, var(--accent-soft), var(--card) 70%); }
+  background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 55%, var(--card)) 25%, color-mix(in srgb, var(--accent-soft) 18%, var(--card)) 50%, var(--card) 70%); }
 .ring-wrap { position: relative; width: 92px; height: 92px; flex-shrink: 0; }
 .ring { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring-bg { fill: none; stroke: var(--field); stroke-width: 9; }
@@ -515,7 +515,7 @@ details.bank-hints .field { margin-top: 10px; }
 
 .chore-hero { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: var(--rm); }
 .chore-hero-emoji { font-size: 30px; }
-.clean-empty { text-align: center; padding: 28px 18px; background: linear-gradient(160deg, var(--accent-soft), var(--card) 75%); }
+.clean-empty { text-align: center; padding: 28px 18px; background: linear-gradient(160deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 55%, var(--card)) 27%, color-mix(in srgb, var(--accent-soft) 18%, var(--card)) 54%, var(--card) 75%); }
 .clean-empty-emoji { font-size: 40px; margin-bottom: 8px; }
 .clean-empty h2 { font-size: 21px; margin-bottom: 6px; }
 .starter-room + .starter-room { margin-top: 12px; }
@@ -546,10 +546,10 @@ details.bank-hints .field { margin-top: 10px; }
 .badge { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); }
 .badge-emoji { font-size: 24px; filter: grayscale(1); opacity: .45; }
 .badge-name { font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; line-height: 1.2; }
-.badge.got { background: linear-gradient(160deg, var(--accent-soft), var(--card)); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.badge.got { background: linear-gradient(160deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 55%, var(--card)) 35%, color-mix(in srgb, var(--accent-soft) 18%, var(--card)) 70%, var(--card)); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .badge.got .badge-emoji { filter: none; opacity: 1; }
 .badge.got .badge-name { color: var(--ink); }
-.deep-card { background: linear-gradient(160deg, var(--rm-teal, #d6efec), var(--card) 65%); }
+.deep-card { background: linear-gradient(160deg, var(--rm-teal, #d6efec), color-mix(in srgb, var(--rm-teal, #d6efec) 55%, var(--card)) 23%, color-mix(in srgb, var(--rm-teal, #d6efec) 18%, var(--card)) 46%, var(--card) 65%); }
 details.more-ideas { margin-top: 10px; }
 details.more-ideas summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: 14px; }
 
@@ -582,7 +582,7 @@ details.more-ideas summary { cursor: pointer; font-weight: 600; color: var(--acc
 @media (prefers-reduced-motion: reduce) { .htile.pop .hring-btn { animation: none; } .hring-fg { transition: none; } }
 .quit-card .htile.done { background: color-mix(in srgb, var(--hc-green) 9%, transparent); }
 
-.habit-summary { display: flex; align-items: center; gap: 18px; background: linear-gradient(135deg, var(--accent-soft), var(--card) 70%); }
+.habit-summary { display: flex; align-items: center; gap: 18px; background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 55%, var(--card)) 25%, color-mix(in srgb, var(--accent-soft) 18%, var(--card)) 50%, var(--card) 70%); }
 .habit-summary h2 { font-size: 21px; margin: 2px 0 4px; }
 .big-ring { position: relative; width: 86px; height: 86px; flex-shrink: 0; }
 .big-ring .hring-bg { stroke: var(--field); stroke-width: 6; } .big-ring .hring-fg { stroke: var(--accent); stroke-width: 6; }
@@ -669,7 +669,7 @@ details.more-ideas summary { cursor: pointer; font-weight: 600; color: var(--acc
 .plan-group { margin: 6px 0 -4px; }
 .tpl-card.active-plan { border-color: var(--accent); }
 .plan-title { font-size: 18px; }
-.cali-hero { background: linear-gradient(135deg, var(--accent-soft), var(--card) 70%); }
+.cali-hero { background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 55%, var(--card)) 25%, color-mix(in srgb, var(--accent-soft) 18%, var(--card)) 50%, var(--card) 70%); }
 .cali-hero h2 { font-size: 22px; margin-bottom: 4px; }
 details.guide { border-top: 1px solid var(--line); padding: 10px 0; }
 details.guide:first-of-type { border-top: 0; }
@@ -1099,3 +1099,19 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 @media (max-width: 420px) { .bl-row { flex-wrap: wrap; } .bl-side { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; } }
 .bl-actions { flex-wrap: nowrap; } .bl-list > .bl-row:not(:last-child) { border-bottom: 1px solid var(--line); }
 .bl-list > .bl-row:first-child { border-top: 0; padding-top: 4px; }
+
+/* ---------- polish pass (Dec 2026) ---------- */
+/* Codes, keys and PINs: slashed zero so 0 and O can't be mixed up */
+code, .lock-pin, .mfa-code, .invite code { font-variant-numeric: slashed-zero; font-feature-settings: "zero" 1; }
+/* Text-style buttons line up with the text around them instead of their padding */
+.btn-row > .btn.ghost:first-child { margin-left: -14px; }
+.btn-row > .btn.ghost.sm:first-child { margin-left: -10px; }
+.card-head > .btn.ghost:last-child { margin-right: -14px; }
+.card-head > .btn.ghost.sm:last-child { margin-right: -10px; }
+/* Keyboard focus is always visible */
+:where(button, a, summary, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Less motion for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet[open], .sync-dot, .splash img { animation: none !important; }
+  #toast, .recipe-group > summary::after { transition: none !important; }
+}

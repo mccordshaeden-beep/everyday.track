@@ -55,7 +55,7 @@ export function taskRow(t) {
     h('div', { class: 'row-main', onclick: () => (t.classId ? editAssignment(t) : editTask(t)) },
       h('div', { class: 'row-title' }, t.priority === 'high' ? h('span', { class: 'pri' }, '!') : null, t.title),
       (t.due || t.list || t.repeat) ? h('div', { class: 'row-meta' },
-        t.due ? h('span', { class: overdue ? 'tag red' : 'tag' }, relDay(t.due)) : null,
+        t.due ? h('span', { class: overdue ? 'tag red' : 'tag' }, (overdue ? 'Overdue · ' : '') + relDay(t.due)) : null,
         t.list ? h('span', { class: 'tag' }, t.list) : null,
         t.repeat ? h('span', { class: 'tag' }, '↻ ' + (REPEAT_LABEL[t.repeat] || '').replace('Every ', '')) : null) : null));
 }
