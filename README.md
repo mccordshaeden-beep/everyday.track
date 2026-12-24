@@ -225,6 +225,14 @@ The Food tab has three sections:
 - **Recipes:** one searchable list with filter chips (All / Mine / Can make now / Snacks). Search also offers an online search, 🔗 imports a recipe from a link, and + adds your own.
 - **Shopping:** the grocery list (shareable), with what you have at home (pantry) underneath. "Put away" moves bought items into the pantry.
 
+## Buy later
+
+A list of things you want to buy someday, kept separate from the grocery list in Food → Shopping.
+
+- **Fields:** item, link, price (free text, so ranges like "$9.90–$39.90 each" fit), category (Tech, Kitchen, Clothes, Home, Fun, Gifts, Other), status (Want, Bought, Skipped), date added and notes.
+- **Quick add:** paste a link and tap Save. It saves straight away. If you're signed in, the page's name and price are filled in a moment later by the `recipes` function's `link` action (`supabase/functions/recipes/index.ts`). You can also type a plain name instead of a link.
+- **Filters:** status (Want is shown by default) and category. Want shows a running "at least $X" total.
+
 ## Health tab (locked with a 4-digit PIN)
 
 - **PIN:** you choose a PIN the first time you open the tab; easy ones like 1234 aren't allowed. It's stored only as a salted PBKDF2 hash and synced, so the same PIN works on all your devices.

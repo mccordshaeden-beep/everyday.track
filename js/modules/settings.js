@@ -24,7 +24,7 @@ export function isOn(id) {
   const enabled = ui?.enabled;
   if (!Array.isArray(enabled) || enabled.includes(id)) return true;
   // Trackers added after you picked yours start out on (e.g. Health).
-  const known = ui.known || modules.map(m => m.id).filter(m => m !== 'health');
+  const known = ui.known || modules.map(m => m.id).filter(m => !['health', 'buylater'].includes(m));
   return !known.includes(id);
 }
 

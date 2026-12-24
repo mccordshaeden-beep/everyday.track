@@ -1087,3 +1087,15 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .skill-proofnote { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--field); border-radius: 0 10px 10px 0; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
 .skill-rusty-text { color: var(--amber); }
 .badge-emoji.skill-gem { color: var(--accent); font-size: 22px; }
+
+/* ---------- buy later ---------- */
+.bl-row { align-items: flex-start; gap: 10px; }
+.bl-row .row-main { cursor: pointer; min-width: 0; }
+.bl-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.bl-price { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 15px; }
+.bl-actions { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+.bl-note { margin-top: 3px; }
+.bl-sum { margin: 4px 2px 6px; }
+@media (max-width: 420px) { .bl-row { flex-wrap: wrap; } .bl-side { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; } }
+.bl-actions { flex-wrap: nowrap; } .bl-list > .bl-row:not(:last-child) { border-bottom: 1px solid var(--line); }
+.bl-list > .bl-row:first-child { border-top: 0; padding-top: 4px; }

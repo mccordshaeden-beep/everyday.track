@@ -24,6 +24,7 @@ const SOURCES = [
   { col: 'bills', mod: 'money', tab: 'bills', label: () => 'Bill', title: x => x.name, text: x => `${x.name} ${x.notes || ''}` },
   { col: 'goals', mod: 'money', tab: 'goals', label: () => 'Savings goal', title: x => x.name, text: x => x.name },
   { col: 'txns', mod: 'money', tab: 'spending', label: () => 'Spending', title: x => x.note || x.category, text: x => `${x.note || ''} ${x.category || ''}`, sub: x => x.date ? relDay(x.date) : '' },
+  { col: 'buylater', mod: 'buylater', label: () => 'Buy later', title: x => x.item, text: x => `${x.item} ${x.notes || ''} ${x.category || ''} ${x.link || ''}`, sub: x => [x.price, x.status].filter(Boolean).join(' · ') },
   { col: 'chores', mod: 'chores', label: () => 'Chore', title: x => x.name, text: x => `${x.name} ${x.room || ''}` },
   { col: 'classes', mod: 'school', label: () => 'Class', title: x => x.code || x.name, text: x => `${x.name} ${x.code || ''} ${x.instructor || ''}` },
   { col: 'habits', mod: 'habits', label: () => 'Habit', title: x => x.name, text: x => x.name },
